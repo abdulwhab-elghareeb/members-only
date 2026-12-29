@@ -1,0 +1,33 @@
+const { Client } = require("pg");
+
+const SQL = `
+CREATE TABLE IF NOT EXISTS person (
+  id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+  first_name VARCHAR(40),
+  last_name VARCHAR(40),
+  username VARCHAR(60),
+  password CHAR(60),
+  isMember BOOLEAN DEFAULT FALSE,
+  isAdmin BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE IF NOT EXISTS message (
+  id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+  author INTEGER REFERENCES person (id),
+  title VARCHAR(70),
+  content VARCHAR(300)
+)
+`;
+
+async function main() {
+  console.log("seeding...");
+  const client = new Client({
+    connectionString: process.argv.at(-1),
+  });
+  await client.connect();
+  await client.query(SQL);
+  await client.end();
+  console.log("done");
+}
+
+main();
