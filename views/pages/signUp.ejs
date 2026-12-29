@@ -1,2 +1,37 @@
-<%- include("../partials/header.ejs") %>
+<%- include("../partials/header.ejs", { title: "Sign Up" }) %>
+<h1>Sign Up</h1>
+<form action="/sign-up" method="post">
+  <div>
+    <label for="firstName">First Name</label>
+    <input type="text" id="firstName" name="firstName" min="1"
+        max="40" placeholder="First Name" required>
+  </div>
+
+  <div>
+    <label for="lastName">Last Name</label>
+    <input type="text" id="lastName" name="lastName" min="1"
+        max="40" placeholder="Last Name" required>
+  </div>
+
+  <div>
+    <label for="username">Email Address</label>
+    <input type="email" autocomplete="email" id="username" name="username" min="1"
+        max="60" placeholder="Email Address" required>
+  </div>
+
+  <div>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" min="8"
+        placeholder="Password" required>
+  </div>
+
+  <div>
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" id="confirmPassword"
+        name="confirmPassword" min="8"
+        placeholder="Confirm Password" required>
+  </div>
+
+  <button>Submit</button>
+</form>
 <%- include("../partials/footer.ejs") %>

@@ -1,7 +1,9 @@
 function getAllMessages(req, res) {}
 function addMessageGet(req, res) {}
 function addMessagePost(req, res) {}
-function signUpGet(req, res) {}
+function signUpGet(req, res) {
+  res.render("./pages/signUp");
+}
 function signUpPost(req, res) {}
 function logInGet(req, res) {}
 function logInPost(req, res) {}
