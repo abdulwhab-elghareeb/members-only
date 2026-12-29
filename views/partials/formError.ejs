@@ -1,0 +1,9 @@
+<% if(locals.errors) { %>
+<ul>
+  <% for(const err of errors) { %>
+  <% if(err.path === field ) { %>
+  <li class="error"><%= err.msg %></li>
+  <% } %>
+  <% } %>
+</ul>
+<% } %>

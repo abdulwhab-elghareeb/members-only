@@ -1,35 +1,43 @@
-<%- include("../partials/header.ejs", { title: "Sign Up" }) %>
+<%- include("../partials/header.ejs", {  title: "Sign Up"  }) %>
 <h1>Sign Up</h1>
 <form action="/sign-up" method="post">
   <div>
     <label for="firstName">First Name</label>
-    <input type="text" id="firstName" name="firstName" min="1"
-        max="40" placeholder="First Name" required>
+    <input type="text" id="firstName" name="firstName"
+        minlength="2" maxlength="40" placeholder="First Name"
+        autocapitalize="words" value="<%= locals.formData?.firstName %>" required>
+    <%- include("../partials/formError.ejs", { field: "firstName" }) %>
   </div>
 
   <div>
     <label for="lastName">Last Name</label>
-    <input type="text" id="lastName" name="lastName" min="1"
-        max="40" placeholder="Last Name" required>
+    <input type="text" id="lastName" name="lastName"
+        minlength="2" maxlength="40" placeholder="Last Name"
+        autocapitalize="words" value="<%= locals.formData?.lastName %>" required>
+    <%- include("../partials/formError.ejs", { field: "lastName" }) %>
   </div>
 
   <div>
     <label for="username">Email Address</label>
-    <input type="email" autocomplete="email" id="username" name="username" min="1"
-        max="60" placeholder="Email Address" required>
+    <input type="email" autocomplete="email" id="username"
+        name="username" minlength="1" maxlength="60"
+        placeholder="Email Address" value="<%= locals.formData?.username %>" required>
+    <%- include("../partials/formError.ejs", { field: "username" }) %>
   </div>
 
   <div>
     <label for="password">Password</label>
-    <input type="password" id="password" name="password" min="8"
-        placeholder="Password" required>
+    <input type="password" id="password" name="password"
+        minlength="8" placeholder="Password" value="<%= locals.formData?.password %>" required>
+    <%- include("../partials/formError.ejs", { field: "password" }) %>
   </div>
 
   <div>
-    <label for="confirmPassword">Confirm Password</label>
-    <input type="password" id="confirmPassword"
-        name="confirmPassword" min="8"
-        placeholder="Confirm Password" required>
+    <label for="passwordConfirmation">Confirm Password</label>
+    <input type="password" id="passwordConfirmation"
+        name="passwordConfirmation" minlength="8"
+        placeholder="Confirm Password" value="<%= locals.formData?.passwordConfirmation %>" required>
+    <%- include("../partials/formError.ejs", { field: "passwordConfirmation" }) %>
   </div>
 
   <button>Submit</button>
