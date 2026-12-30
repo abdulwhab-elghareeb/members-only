@@ -83,9 +83,10 @@ class Query {
     return this;
   }
 
-  update(columns, values, table) {
+  update(columns, table, values = []) {
     columns = Query.convertToArray(columns);
     values = Query.convertToArray(values);
+    if (!values.length) values = columns.map((v, i) => `($${i + 1})`);
     if (columns.length !== values.length) {
       throw new Error("Number of columns and values don't match");
     }
@@ -104,9 +105,10 @@ class Query {
     return this;
   }
 
-  insert(columns, values = null, table) {
+  insert(columns, table, values = []) {
     columns = Query.convertToArray(columns);
     values &&= Query.convertToArray(values);
+    if (!values.length) values = columns.map((v, i) => `($${i + 1})`);
     if (values && columns.length !== values.length) {
       throw new Error("Number of columns and values doesn't match");
     }

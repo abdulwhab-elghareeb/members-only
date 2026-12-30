@@ -6,9 +6,9 @@ CREATE TABLE IF NOT EXISTS person (
   first_name VARCHAR(40),
   last_name VARCHAR(40),
   username VARCHAR(60),
-  password CHAR(60),
-  isMember BOOLEAN DEFAULT FALSE,
-  isAdmin BOOLEAN DEFAULT FALSE
+  password CHAR(97),
+  is_member BOOLEAN DEFAULT FALSE,
+  is_admin BOOLEAN DEFAULT FALSE
 );
 
 CREATE TABLE IF NOT EXISTS message (

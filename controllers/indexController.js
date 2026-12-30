@@ -1,4 +1,7 @@
-const { body, validationResult } = require("express-validator");
+const argon2 = require("argon2");
+const { body } = require("express-validator");
+const personQueries = require("../db/queries/Person");
+const validateFields = require("../middlewares/validateFields");
 
 const alphaErrorMessage = "Must only contain letters.";
 const emptyErrorMessage = "Must not be empty.";
@@ -45,31 +48,45 @@ const validateSignUpFields = [
     .withMessage("Passwords must match"),
 ];
 
-function getAllMessages(req, res) {}
+const validateJoinClubFields = body("secretCode")
+  .custom((val) => val === process.env.MEMBERS_SECRET_CODE)
+  .withMessage("Incorrect code.");
+
+function getAllMessages(req, res) {
+  res.render("pages/index");
+}
 function addMessageGet(req, res) {}
 function addMessagePost(req, res) {}
 function signUpGet(req, res) {
-  res.render("./pages/signUp");
+  res.render("pages/signUp");
 }
 
 const signUpPost = [
-  validateSignUpFields,
-  (req, res) => {
-    const errors = validationResult(req);
-    console.log(errors);
-    if (!errors.isEmpty()) {
-      return res.status(400).render("./pages/signUp", {
-        errors: errors.array(),
-        formData: req.body,
-      });
-    }
+  validateFields(validateSignUpFields, "pages/signUp"),
+  async (req, res, next) => {
+    const hashedPassword = await argon2.hash(req.body.password);
+    const id = await personQueries.addPerson({
+      ...req.body,
+      password: hashedPassword,
+    });
+
+    req.session.userId = id;
+    req.session.save((err) => (err ? next(err) : res.redirect("/")));
   },
 ];
 
 function logInGet(req, res) {}
 function logInPost(req, res) {}
-function joinClubGet(req, res) {}
-function joinClubPost(req, res) {}
+function joinClubGet(req, res) {
+  res.render("pages/joinClub.ejs");
+}
+const joinClubPost = [
+  validateFields(validateJoinClubFields, "pages/joinClub"),
+  async (req, res) => {
+    await personQueries.updatePersonMemberStatus(req.session.userId, "TRUE");
+    res.redirect("/");
+  },
+];
 function becomeAdminGet(req, res) {}
 function becomeAdminPost(req, res) {}
 
