@@ -1,6 +1,30 @@
 <%- include("../partials/header.ejs", {title: "All Messages"}) %>
-<h1>Messages</h1>
-<% if(locals.user) { %>
-  <a href="/messages/new">Add a message</a>
-<% } %>
+<main class="wrapper">
+  <h1>Messages</h1>
+  <% if(locals.person) { %>
+  <a href="/messages/new">Add Message</a>
+  <% } %>
+  <ul>
+    <% for(const message of locals.messages) { %>
+    <li>
+      <article>
+        <h2>
+          <%= locals.person?.is_member ? message.author : "#########" %>
+        </h2>
+        <h3><%= message.title %></h3>
+        <p class="message"><%= message.content %></p>
+        <time
+            datetime="<%= locals.person?.is_member ? message.creation_date : ""  %>">
+          <%= locals.person?.is_member ? message.creation_date :  "####/##/## | ##:##" %></time>
+      </article>
+      <% if(locals.person?.is_admin) { %>
+      <form action="/messages/delete/<%= message.id %>"
+          method="post">
+        <button>Delete</button>
+      </form>
+      <% } %>
+    </li>
+    <% } %>
+  </ul>
+</main>
 <%- include("../partials/footer.ejs") %>

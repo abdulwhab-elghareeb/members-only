@@ -5,6 +5,7 @@ const indexRouter = Router();
 indexRouter.get("/", indexController.getAllMessages);
 indexRouter.get("/messages/new", indexController.addMessageGet);
 indexRouter.post("/messages/new", indexController.addMessagePost);
+indexRouter.post("/messages/delete/:id", indexController.deleteMessagePost);
 indexRouter.get("/sign-up", indexController.signUpGet);
 indexRouter.post("/sign-up", indexController.signUpPost);
 indexRouter.get("/login", indexController.logInGet);

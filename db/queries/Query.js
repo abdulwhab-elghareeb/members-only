@@ -62,7 +62,7 @@ class Query {
     return this;
   }
 
-  join(table, kind = "", onCondition = `${table}_id = ${table}.id`) {
+  join(table, onCondition = `${table}_id = ${table}.id`, kind = "") {
     const sql = `${kind.toUpperCase()} JOIN ${table} ON ${onCondition}`;
 
     this.#joinQuery(sql);

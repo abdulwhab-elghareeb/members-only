@@ -16,7 +16,11 @@ class Person {
 
   async updatePersonMemberStatus(id) {
     const sql = new Query().update("is_member", "person").where("id = ($2)");
-    console.log(sql.currentQuery);
+    await sql.run("TRUE", id);
+  }
+
+  async updatePersonAdminStatus(id) {
+    const sql = new Query().update("is_admin", "person").where("id = ($2)");
     await sql.run("TRUE", id);
   }
 

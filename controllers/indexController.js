@@ -5,14 +5,17 @@ const messageQueries = require("../db/queries/Message");
 const checkAuthenticated = require("../middlewares/validation/auth/checkAuthenticated");
 
 const getAllMessages = [
+  checkAuthenticated,
   async (req, res) => {
-    res.render("pages/index", { user: req.user });
+    const messages = await messageQueries.getAllMessages();
+    res.render("pages/index", { person: req.person, messages });
   },
 ];
 
 const addMessageGet = [
   checkAuthenticated,
   (req, res) => {
+    if (!req.person) return res.redirect("/login");
     res.render("pages/newMessage");
   },
 ];
@@ -24,6 +27,15 @@ const addMessagePost = [
       ...req.body,
       author: req.session.personId,
     });
+    res.redirect("/");
+  },
+];
+
+const deleteMessagePost = [
+  checkAuthenticated,
+  async (req, res) => {
+    if (!req.person?.is_admin) return res.redirect("/become-admin");
+    await messageQueries.deleteMessageById(req.params.id);
     res.redirect("/");
   },
 ];
@@ -49,6 +61,7 @@ const signUpPost = [
 function logInGet(req, res) {
   res.render("pages/login");
 }
+
 async function logInPost(req, res, next) {
   const { username, password } = req.body;
   const person = await personQueries.getPersonByUsername(username);
@@ -59,6 +72,7 @@ async function logInPost(req, res, next) {
 
   if (person && isMatchingPassword) {
     req.session.personId = person.id;
+    req.person = await personQueries.getPersonById(req.session.personId);
     req.session.save((err) => (err ? next(err) : res.redirect("/")));
   } else {
     res.render("pages/login", {
@@ -71,6 +85,7 @@ async function logInPost(req, res, next) {
 const joinClubGet = [
   checkAuthenticated,
   (req, res) => {
+    if (!req.person) return res.redirect("/login");
     res.render("pages/joinClub.ejs");
   },
 ];
@@ -85,6 +100,7 @@ const joinClubPost = [
 const becomeAdminGet = [
   checkAuthenticated,
   (req, res) => {
+    if (!req.person) return res.redirect("/login");
     res.render("pages/becomeAdmin.ejs");
   },
 ];
@@ -92,7 +108,7 @@ const becomeAdminGet = [
 const becomeAdminPost = [
   validation.becomeAdmin,
   async (req, res) => {
-    await personQueries.updatePersonMemberStatus(req.session.personId, "TRUE");
+    await personQueries.updatePersonAdminStatus(req.session.personId, "TRUE");
     res.redirect("/");
   },
 ];
@@ -109,4 +125,5 @@ module.exports = {
   joinClubPost,
   becomeAdminGet,
   becomeAdminPost,
+  deleteMessagePost,
 };
