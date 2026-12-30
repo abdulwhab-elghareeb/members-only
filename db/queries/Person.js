@@ -16,6 +16,11 @@ class Person {
 
     return (await sql.run(firstName, lastName, username, password))[0].id;
   }
+
+  async doesUsernameExist(username) {
+    const sql = new Query().exist("username", "($1)", "person");
+    return (await sql.run(username))[0].exists;
+  }
 }
 
 module.exports = new Person();

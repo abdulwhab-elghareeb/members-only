@@ -30,6 +30,12 @@ const validateSignUpFields = [
     .trim()
     .notEmpty()
     .withMessage(emptyErrorMessage)
+    .custom(async (email) => {
+      if (await personQueries.doesUsernameExist(email)) {
+        throw new Error("Email already in use");
+      }
+    })
+    .withMessage("Email already in use")
     .isEmail()
     .withMessage("Must be a valid email")
     .isLength({ min: 1, max: 60 })
