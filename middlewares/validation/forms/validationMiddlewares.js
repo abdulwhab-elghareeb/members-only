@@ -58,7 +58,26 @@ const validateJoinClubFields = body("secretCode")
   .custom((val) => val === process.env.MEMBERS_SECRET_CODE)
   .withMessage("Incorrect code.");
 
+const validateBecomeAdminFields = body("secretCode")
+  .custom((val) => val === process.env.ADMINS_SECRET_CODE)
+  .withMessage("Incorrect code.");
+
+const validateMessageFields = [
+  body("title")
+    .trim()
+    .isAlpha()
+    .withMessage("Must only contain letters.")
+    .isLength({ min: 1, max: 50 })
+    .withMessage(lengthErrorMessage(1, 50)),
+  body("content")
+    .trim()
+    .isLength({ min: 1, max: 300 })
+    .withMessage(lengthErrorMessage(1, 300)),
+];
+
 module.exports = {
   signUp: validateFields(validateSignUpFields, "pages/signUp"),
   joinClub: validateFields(validateJoinClubFields, "pages/joinClub"),
+  becomeAdmin: validateFields(validateBecomeAdminFields, "pages/becomeAdmin"),
+  messages: validateFields(validateMessageFields, "pages/newMessage"),
 };

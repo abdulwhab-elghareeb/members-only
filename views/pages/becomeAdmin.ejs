@@ -1,2 +1,13 @@
-<%- include("../partials/header.ejs") %>
+<%- include("../partials/header.ejs", {title: "Become Admin"}) %>
+<h1>Become Admin</h1>
+<form action="/become-admin" method="post">
+  <div>
+    <label for="secretCode">Secret Code</label>
+    <input type="text" name="secretCode" id="secretCode"
+        placeholder="Secret Code"
+        value="<%= locals.formData?.secretCode %>" required>
+    <%- include("../partials/formError.ejs", {field: "secretCode"}) %>
+  </div>
+  <button>Submit</button>
+</form>
 <%- include("../partials/footer.ejs") %>

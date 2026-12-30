@@ -1,12 +1,33 @@
 const argon2 = require("argon2");
 const personQueries = require("../db/queries/Person");
 const validation = require("../middlewares/validation/forms/validationMiddlewares");
+const messageQueries = require("../db/queries/Message");
+const checkAuthenticated = require("../middlewares/validation/auth/checkAuthenticated");
 
-function getAllMessages(req, res) {
-  res.render("pages/index");
-}
-function addMessageGet(req, res) {}
-function addMessagePost(req, res) {}
+const getAllMessages = [
+  async (req, res) => {
+    res.render("pages/index", { user: req.user });
+  },
+];
+
+const addMessageGet = [
+  checkAuthenticated,
+  (req, res) => {
+    res.render("pages/newMessage");
+  },
+];
+
+const addMessagePost = [
+  validation.messages,
+  async (req, res) => {
+    await messageQueries.addMessage({
+      ...req.body,
+      author: req.session.personId,
+    });
+    res.redirect("/");
+  },
+];
+
 function signUpGet(req, res) {
   res.render("pages/signUp");
 }
@@ -47,9 +68,12 @@ async function logInPost(req, res, next) {
   }
 }
 
-function joinClubGet(req, res) {
-  res.render("pages/joinClub.ejs");
-}
+const joinClubGet = [
+  checkAuthenticated,
+  (req, res) => {
+    res.render("pages/joinClub.ejs");
+  },
+];
 const joinClubPost = [
   validation.joinClub,
   async (req, res) => {
@@ -57,8 +81,21 @@ const joinClubPost = [
     res.redirect("/");
   },
 ];
-function becomeAdminGet(req, res) {}
-function becomeAdminPost(req, res) {}
+
+const becomeAdminGet = [
+  checkAuthenticated,
+  (req, res) => {
+    res.render("pages/becomeAdmin.ejs");
+  },
+];
+
+const becomeAdminPost = [
+  validation.becomeAdmin,
+  async (req, res) => {
+    await personQueries.updatePersonMemberStatus(req.session.personId, "TRUE");
+    res.redirect("/");
+  },
+];
 
 module.exports = {
   getAllMessages,

@@ -1,3 +1,6 @@
 <%- include("../partials/header.ejs", {title: "All Messages"}) %>
-<h1>A placeholder to see if everything is working</h1>
+<h1>Messages</h1>
+<% if(locals.user) { %>
+  <a href="/messages/new">Add a message</a>
+<% } %>
 <%- include("../partials/footer.ejs") %>
