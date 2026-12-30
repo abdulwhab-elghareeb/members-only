@@ -1,7 +1,18 @@
 const Query = require("./Query");
 
 class Person {
-  getPersonById(id) {}
+  async #getPersonBy(col, val) {
+    const sql = new Query().select("*", "person").where(`${col} = ($1)`);
+    return (await sql.run(val))[0];
+  }
+
+  async getPersonById(id) {
+    return await this.#getPersonBy("id", id);
+  }
+
+  async getPersonByUsername(username) {
+    return await this.#getPersonBy("username", username);
+  }
 
   async updatePersonMemberStatus(id) {
     const sql = new Query().update("is_member", "person").where("id = ($2)");

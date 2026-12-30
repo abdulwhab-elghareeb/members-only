@@ -1,9 +1,9 @@
 <% if(locals.errors) { %>
 <ul>
   <% for(const err of errors) { %>
-  <% if(err.path === field ) { %>
+  <% if(err.path === locals.field ) { %>
   <li class="error"><%= err.msg %></li>
   <% } %>
   <% } %>
 </ul>
-<% } %>
+<% } else %>

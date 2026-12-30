@@ -1,62 +1,6 @@
 const argon2 = require("argon2");
-const { body } = require("express-validator");
 const personQueries = require("../db/queries/Person");
-const validateFields = require("../middlewares/validateFields");
-
-const alphaErrorMessage = "Must only contain letters.";
-const emptyErrorMessage = "Must not be empty.";
-const lengthErrorMessage = (min = 2, max = 40) => {
-  return `Must be between ${min} and ${max} characters.`;
-};
-
-const validateSignUpFields = [
-  body("firstName")
-    .trim()
-    .notEmpty()
-    .withMessage(emptyErrorMessage)
-    .isAlpha()
-    .withMessage(alphaErrorMessage)
-    .isLength({ min: 2, max: 40 })
-    .withMessage(lengthErrorMessage()),
-  body("lastName")
-    .trim()
-    .notEmpty()
-    .withMessage(emptyErrorMessage)
-    .isAlpha()
-    .withMessage(alphaErrorMessage)
-    .isLength({ min: 2, max: 40 })
-    .withMessage(lengthErrorMessage()),
-  body("username")
-    .trim()
-    .notEmpty()
-    .withMessage(emptyErrorMessage)
-    .custom(async (email) => {
-      if (await personQueries.doesUsernameExist(email)) {
-        throw new Error("Email already in use");
-      }
-    })
-    .withMessage("Email already in use")
-    .isEmail()
-    .withMessage("Must be a valid email")
-    .isLength({ min: 1, max: 60 })
-    .withMessage(lengthErrorMessage(1, 60)),
-  body("password")
-    .trim()
-    .notEmpty()
-    .withMessage(emptyErrorMessage)
-    .custom((value) => !/\s/.test(value))
-    .withMessage("Must not contain spaces")
-    .isLength({ min: 8 })
-    .withMessage("Must be at least 8 characters long"),
-  body("passwordConfirmation")
-    .trim()
-    .custom((value, { req }) => value === req.body.password)
-    .withMessage("Passwords must match"),
-];
-
-const validateJoinClubFields = body("secretCode")
-  .custom((val) => val === process.env.MEMBERS_SECRET_CODE)
-  .withMessage("Incorrect code.");
+const validation = require("../middlewares/validation/forms/validationMiddlewares");
 
 function getAllMessages(req, res) {
   res.render("pages/index");
@@ -68,7 +12,7 @@ function signUpGet(req, res) {
 }
 
 const signUpPost = [
-  validateFields(validateSignUpFields, "pages/signUp"),
+  validation.signUp,
   async (req, res, next) => {
     const hashedPassword = await argon2.hash(req.body.password);
     const id = await personQueries.addPerson({
@@ -76,20 +20,40 @@ const signUpPost = [
       password: hashedPassword,
     });
 
-    req.session.userId = id;
+    req.session.personId = id;
     req.session.save((err) => (err ? next(err) : res.redirect("/")));
   },
 ];
 
-function logInGet(req, res) {}
-function logInPost(req, res) {}
+function logInGet(req, res) {
+  res.render("pages/login");
+}
+async function logInPost(req, res, next) {
+  const { username, password } = req.body;
+  const person = await personQueries.getPersonByUsername(username);
+  const isMatchingPassword = await argon2.verify(
+    person?.password ?? process.env.FALLBACK_HASH,
+    password,
+  );
+
+  if (person && isMatchingPassword) {
+    req.session.personId = person.id;
+    req.session.save((err) => (err ? next(err) : res.redirect("/")));
+  } else {
+    res.render("pages/login", {
+      formData: req.body,
+      error: "Incorrect username or password",
+    });
+  }
+}
+
 function joinClubGet(req, res) {
   res.render("pages/joinClub.ejs");
 }
 const joinClubPost = [
-  validateFields(validateJoinClubFields, "pages/joinClub"),
+  validation.joinClub,
   async (req, res) => {
-    await personQueries.updatePersonMemberStatus(req.session.userId, "TRUE");
+    await personQueries.updatePersonMemberStatus(req.session.personId, "TRUE");
     res.redirect("/");
   },
 ];
