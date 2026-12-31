@@ -14,6 +14,7 @@ function formatUTCToLocal(isoDate) {
 }
 
 [...document.querySelectorAll("time")].forEach((date) => {
+  if (date.textContent.includes("?")) return;
   const isoDate = new Date(date.textContent).toISOString();
   date.textContent = formatUTCToLocal(isoDate);
 });
