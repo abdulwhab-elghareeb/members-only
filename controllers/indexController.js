@@ -53,25 +53,28 @@ function logInGet(req, res) {
   res.render("pages/login");
 }
 
-async function logInPost(req, res, next) {
-  const { username, password } = req.body;
-  const person = await personQueries.getPersonByUsername(username);
-  const isMatchingPassword = await argon2.verify(
-    person?.password ?? process.env.FALLBACK_HASH,
-    password,
-  );
+const logInPost = [
+  validation.login,
+  async (req, res, next) => {
+    const { username, password } = req.body;
+    const person = await personQueries.getPersonByUsername(username);
+    const isMatchingPassword = await argon2.verify(
+      person?.password ?? process.env.FALLBACK_HASH,
+      password,
+    );
 
-  if (person && isMatchingPassword) {
-    req.session.personId = person.id;
-    req.person = await personQueries.getPersonById(req.session.personId);
-    req.session.save((err) => (err ? next(err) : res.redirect("/")));
-  } else {
-    res.render("pages/login", {
-      formData: req.body,
-      error: "Incorrect username or password",
-    });
-  }
-}
+    if (person && isMatchingPassword) {
+      req.session.personId = person.id;
+      req.person = await personQueries.getPersonById(req.session.personId);
+      req.session.save((err) => (err ? next(err) : res.redirect("/")));
+    } else {
+      res.render("pages/login", {
+        formData: req.body,
+        error: "Incorrect username or password",
+      });
+    }
+  },
+];
 
 async function logOutPost(req, res, next) {
   req.session.destroy((err) => (err ? next(err) : res.redirect("/")));

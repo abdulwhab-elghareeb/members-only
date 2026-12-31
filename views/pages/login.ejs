@@ -2,7 +2,7 @@
 <main class="wrapper">
   <h1>Login</h1>
   <% if(locals.error) { %>
-  <p><%= locals.error %></p>
+  <p class="error"><%= locals.error %></p>
   <% } %>
   <form action="/login" method="post">
     <div>
@@ -10,13 +10,15 @@
       <input type="email" autocomplete="email" id="username"
           name="username" placeholder="Email Address"
           value="<%= locals.formData?.username %>" required>
+      <%- include("../partials/formError.ejs", { field: "username" }) %>
     </div>
 
     <div>
       <label for="password">Password</label>
       <input type="password" id="password" name="password"
-          placeholder="Password"
+          minlength="8" placeholder="Password"
           value="<%= locals.formData?.password %>" required>
+      <%- include("../partials/formError.ejs", { field: "password" }) %>
     </div>
 
     <button>Submit</button>

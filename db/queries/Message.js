@@ -6,7 +6,8 @@ class Message {
       .select(
         [
           "message.id",
-          "CONCAT(first_name, ' ', last_name) AS author",
+          "CONCAT(first_name, ' ', last_name) AS author_fullname",
+          "username AS author_username",
           "content",
           "title",
           "TO_CHAR(creation_time, 'YYYY/MM/DD | HH24:MI UTC') AS creation_date",

@@ -10,7 +10,7 @@
       <li>
         <article>
           <h2>
-            <%= locals.person?.is_member || locals.person?.is_admin ? message.author : "???????" %>
+            <%= locals.person?.is_member || locals.person?.is_admin ? `${message.author_fullname} | ${message.author_username}` : "???????" %>
           </h2>
           <h3><%= message.title %></h3>
           <p class="message"><%= message.content %></p>
