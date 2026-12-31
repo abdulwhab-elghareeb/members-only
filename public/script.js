@@ -1,9 +1,9 @@
 [...document.querySelectorAll("time")].forEach((date) => {
   if (date.textContent.includes("?")) return;
-  const localOffset = new Date().getTimezoneOffset();
-  const utc = new Date(date.textContent);
-  utc.setMinutes(utc.getMinutes() - localOffset);
-  date.textContent = utc
+  date.textContent = Temporal.PlainDateTime.from(date.textContent)
+    .toZonedDateTime("UTC", { disambiguation: "reject" })
+    .withTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone)
+    .toPlainDateTime()
     .toLocaleString("en-us", {
       year: "numeric",
       month: "2-digit",
