@@ -1,7 +1,7 @@
 [...document.querySelectorAll("time")].forEach((date) => {
   if (date.textContent.includes("?")) return;
   const localOffset = new Date().getTimezoneOffset();
-  const utc = new Date(new Date(date.textContent).toUTCString());
+  const utc = new Date(date.textContent);
   utc.setMinutes(utc.getMinutes() - localOffset);
   date.textContent = utc
     .toLocaleString("en-us", {
