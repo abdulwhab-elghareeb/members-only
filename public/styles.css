@@ -73,8 +73,8 @@ h6 {
   --bg: hsl(0, 0%, 20%);
   --text-clr: hsl(0, 0%, 7%);
   --text-secondary: hsl(0, 0%, 90%);
-  --border-clr: hsl(0, 0%, 80%);
-  --shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+  --border-clr: hsl(0, 0%, 75%);
+  --shadow: var(--border-clr) 0px 1px 3px;
 }
 
 button {
@@ -100,12 +100,23 @@ ul {
 body {
   font-family: "Inter";
   color: var(--text-clr);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: hsl(34, 78%, 98%);
 }
 
 .wrapper {
   max-width: 980px;
-  margin-inline: auto;
   padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-inline: auto;
+}
+
+main {
+  flex-grow: 1;
 }
 
 label {
@@ -154,12 +165,6 @@ header > nav > ul {
 }
 
 /* Message card */
-.index {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
 .add {
   color: hsl(120, 73%, 30%);
   &::before {
@@ -204,4 +209,33 @@ article {
   button {
     background-color: hsl(0, 100%, 65%);
   }
+}
+
+main:has(> form) {
+  align-items: center;
+}
+
+form:has(input) {
+  max-width: max-content;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+input,
+textarea {
+  --shadow-clr: hsl(from var(--border-clr) h s calc(l - 30));
+  width: 25rem;
+  padding: 0.4rem 0.55rem;
+  border-style: none;
+  box-shadow: var(--shadow-clr) 0px 0px 3px;
+
+  &:user-invalid {
+    --shadow-clr: hsl(0, 100%, 22%);
+  }
+}
+
+textarea {
+  field-sizing: content;
+  resize: none;
 }
