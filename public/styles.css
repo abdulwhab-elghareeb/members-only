@@ -1,3 +1,5 @@
+@import url(https://fonts.googleapis.com/css?family=Inter:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
 /*
   Josh's Custom CSS Reset
   https://www.joshwcomeau.com/css/custom-css-reset/
@@ -36,8 +38,11 @@ svg {
 input,
 button,
 textarea,
-select {
+select,
+option {
   font: inherit;
+  background-color: inherit;
+  color: inherit;
 }
 
 p,
@@ -60,11 +65,45 @@ h4,
 h5,
 h6 {
   text-wrap: balance;
+  font-weight: 500;
 }
 
-#root,
-#__next {
-  isolation: isolate;
+:root {
+  --border-radius: 0.15rem;
+  --bg: hsl(0, 0%, 20%);
+  --text-clr: hsl(0, 0%, 7%);
+  --border-clr: hsl(0, 0%, 50%);
+}
+
+button {
+  cursor: pointer;
+}
+
+a,
+button {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter";
+  color: var(--text-clr);
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1rem;
 }
 
 label {
@@ -74,5 +113,34 @@ label {
   &:has(+ *:required)::after {
     content: "*";
     color: red;
+  }
+}
+
+a {
+  opacity: 0.8;
+  padding: 0.9rem;
+  transition:
+    color 300ms,
+    background-color 300ms,
+    opacity 300ms;
+  border-radius: var(--border-radius);
+
+  &:hover {
+    background-color: var(--bg);
+    color: white;
+    opacity: 1;
+  }
+}
+
+/* Header */
+header > nav > ul {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 3rem;
+  border-bottom: 1px solid var(--border-clr);
+
+  & > div {
+    display: flex;
+    gap: 3rem;
   }
 }
