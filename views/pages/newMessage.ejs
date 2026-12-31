@@ -5,16 +5,16 @@
     <div>
       <label for="title">Title</label>
       <input type="text" name="title" id="title" minlength="1"
-          maxlength="70" required placeholder="Title"
+          maxlength="69" required placeholder="Title"
           value="<%= locals.formData?.title %>" />
       <%- include("../partials/formError.ejs", { field: "title" }) %>
     </div>
     <div>
       <label for="content"> Content </label>
       <textarea type="text" name="content" id="content"
-          minlength="1" maxlength="500" required
+          minlength="1" maxlength="499" required
           placeholder="Content"
-          value="<%= locals.formData?.content %>"></textarea>
+          ><%= locals.formData?.content %></textarea>
       <%- include("../partials/formError.ejs", { field: "content" }) %>
     </div>
     <button>Submit</button>
