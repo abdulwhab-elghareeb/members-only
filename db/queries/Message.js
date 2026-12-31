@@ -10,7 +10,7 @@ class Message {
           "username AS author_username",
           "content",
           "title",
-          "TO_CHAR(creation_time, 'YYYY/MM/DD | HH24:MI UTC') AS creation_date",
+          "creation_time",
         ],
         "message",
       )

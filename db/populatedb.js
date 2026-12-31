@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS message (
   author INTEGER REFERENCES person (id),
   title VARCHAR(70),
   content VARCHAR(300),
-  creation_time TIMESTAMP DEFAULT (TIMEZONE('UTC', CURRENT_TIMESTAMP))
+  creation_time TIMESTAMP DEFAULT (NOW() AT TIME ZONE 'UTC')
 )
 `;
 
