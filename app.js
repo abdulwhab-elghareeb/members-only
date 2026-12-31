@@ -4,6 +4,7 @@ const pool = require("./db/pool");
 const session = require("express-session");
 const pgSession = require("connect-pg-simple")(session);
 const indexRouter = require("./routes/indexRouter");
+const checkAuthenticated = require("./middlewares/validation/auth/checkAuthenticated");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,8 +29,20 @@ app.use(
     },
   }),
 );
+app.use(checkAuthenticated);
+app.use((req, res, next) => {
+  res.locals.person = req.person;
+  next();
+});
 
 app.use("/", indexRouter);
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res
+    .status(err.statusCode || 500)
+    .render("./pages/error", { title: err.name, errorMessage: err.message });
+});
 
 app.listen(PORT, (err) => {
   if (err) throw err;

@@ -10,6 +10,7 @@ indexRouter.get("/sign-up", indexController.signUpGet);
 indexRouter.post("/sign-up", indexController.signUpPost);
 indexRouter.get("/login", indexController.logInGet);
 indexRouter.post("/login", indexController.logInPost);
+indexRouter.post("/logout", indexController.logOutPost);
 indexRouter.get("/join-club", indexController.joinClubGet);
 indexRouter.post("/join-club", indexController.joinClubPost);
 indexRouter.get("/become-admin", indexController.becomeAdminGet);

@@ -15,10 +15,22 @@
         <ul>
           <li><a href="/">Home</a></li>
           <div>
+            <% if(locals.person && !locals.person?.is_member) { %>
+            <li><a href="/join-club">Join The Club</a></li>
+            <% } %>
+            <% if(locals.person && !locals.person?.is_admin) { %>
+            <li><a href="/become-admin">Become An Admin</a></li>
+            <% } %>
+            <% if(!locals.person) { %>
             <li><a href="/sign-up">Sign Up</a></li>
             <li><a href="/login">Login</a></li>
-            <li><a href="/join-club">Join The Club</a></li>
-            <li><a href="/become-admin">Become An Admin</a></li>
+            <% } else { %>
+            <li>
+              <form action="/logout" method="post">
+                <button class="logout">Logout</button>
+              </form>
+            </li>
+            <% } %>
           </div>
         </ul>
       </nav>

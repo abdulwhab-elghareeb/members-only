@@ -2,23 +2,17 @@ const argon2 = require("argon2");
 const personQueries = require("../db/queries/Person");
 const validation = require("../middlewares/validation/forms/validationMiddlewares");
 const messageQueries = require("../db/queries/Message");
-const checkAuthenticated = require("../middlewares/validation/auth/checkAuthenticated");
+const CustomUnauthorizedError = require("../errors/CustomUnauthorizedError");
 
-const getAllMessages = [
-  checkAuthenticated,
-  async (req, res) => {
-    const messages = await messageQueries.getAllMessages();
-    res.render("pages/index", { person: req.person, messages });
-  },
-];
+async function getAllMessages(req, res) {
+  const messages = await messageQueries.getAllMessages();
+  res.render("pages/index", { messages });
+}
 
-const addMessageGet = [
-  checkAuthenticated,
-  (req, res) => {
-    if (!req.person) return res.redirect("/login");
-    res.render("pages/newMessage");
-  },
-];
+function addMessageGet(req, res) {
+  if (!req.person) return res.redirect("/login");
+  res.render("pages/newMessage");
+}
 
 const addMessagePost = [
   validation.messages,
@@ -31,14 +25,11 @@ const addMessagePost = [
   },
 ];
 
-const deleteMessagePost = [
-  checkAuthenticated,
-  async (req, res) => {
-    if (!req.person?.is_admin) return res.redirect("/become-admin");
-    await messageQueries.deleteMessageById(req.params.id);
-    res.redirect("/");
-  },
-];
+async function deleteMessagePost(req, res) {
+  if (!req.person?.is_admin) return res.redirect("/become-admin");
+  await messageQueries.deleteMessageById(req.params.id);
+  res.redirect("/");
+}
 
 function signUpGet(req, res) {
   res.render("pages/signUp");
@@ -82,13 +73,18 @@ async function logInPost(req, res, next) {
   }
 }
 
-const joinClubGet = [
-  checkAuthenticated,
-  (req, res) => {
-    if (!req.person) return res.redirect("/login");
-    res.render("pages/joinClub.ejs");
-  },
-];
+async function logOutPost(req, res, next) {
+  req.session.destroy((err) => (err ? next(err) : res.redirect("/")));
+}
+
+function joinClubGet(req, res) {
+  if (!req.person) return res.status(403).redirect("/login");
+  if (req.person.is_member)
+    throw new CustomUnauthorizedError("You're already a member");
+
+  res.render("pages/joinClub.ejs");
+}
+
 const joinClubPost = [
   validation.joinClub,
   async (req, res) => {
@@ -97,13 +93,13 @@ const joinClubPost = [
   },
 ];
 
-const becomeAdminGet = [
-  checkAuthenticated,
-  (req, res) => {
-    if (!req.person) return res.redirect("/login");
-    res.render("pages/becomeAdmin.ejs");
-  },
-];
+function becomeAdminGet(req, res) {
+  if (!req.person) return res.redirect("/login");
+  if (req.person.is_admin)
+    throw new CustomUnauthorizedError("You're already an admin");
+
+  res.render("pages/becomeAdmin.ejs");
+}
 
 const becomeAdminPost = [
   validation.becomeAdmin,
@@ -121,6 +117,7 @@ module.exports = {
   signUpPost,
   logInGet,
   logInPost,
+  logOutPost,
   joinClubGet,
   joinClubPost,
   becomeAdminGet,

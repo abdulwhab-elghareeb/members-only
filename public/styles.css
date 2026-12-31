@@ -68,6 +68,10 @@ h6 {
   font-weight: 500;
 }
 
+strong {
+  font-weight: 500;
+}
+
 :root {
   --border-radius: 0.2rem;
   --bg: hsl(0, 0%, 20%);
@@ -155,10 +159,12 @@ button {
 header > nav > ul {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 1.5rem 3rem;
   border-bottom: 1px solid var(--border-clr);
 
   & > div {
+    align-items: center;
     display: flex;
     gap: 3rem;
   }
@@ -207,7 +213,7 @@ article {
   }
 
   button {
-    background-color: hsl(0, 100%, 65%);
+    background-color: hsl(0, 100%, 48%);
   }
 }
 
@@ -238,4 +244,26 @@ textarea {
 textarea {
   field-sizing: content;
   resize: none;
+}
+
+.error {
+  color: hsl(0, 100%, 35%);
+}
+
+.logout {
+  form:has(> .logout) {
+    max-width: max-content;
+    max-height: max-content;
+    padding: 0;
+    margin: 0;
+  }
+
+  box-shadow: none;
+}
+
+p:has(> strong) {
+  font-size: 0.9rem;
+  text-align: center;
+  opacity: 0.8;
+  margin-block-end: -0.5rem;
 }
