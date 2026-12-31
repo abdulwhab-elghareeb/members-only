@@ -2,6 +2,15 @@
 <main>
   <div class="wrapper">
     <h1>Messages</h1>
+    <% if(!locals.person) { %>
+    <article>
+      <p class="note">
+        <strong>
+          Login/Sign Up to add messages!
+        </strong>
+      </p>
+    </article>
+    <% } %>
     <% if(locals.person?.is_member || locals.person?.is_admin) { %>
     <a href="/messages/new" class="add">Add Message</a>
     <% } %>
@@ -9,22 +18,23 @@
       <% for(const message of locals.messages) { %>
       <li>
         <article>
-          <h2 aria-label="<%= locals.person?.is_member || locals.person?.is_admin ? `Author Fullname ${message.author_fullname}, Author username${message.author_username}` : "Unknown author" %>">
-              <%= locals.person?.is_member || locals.person?.is_admin ? `${message.author_fullname} | ${message.author_username}` : "???????" %>
-              </h2>
-            <h3><%= message.title %></h3>
-            <p class="message"><%= message.content %></p>
-            <div>
-              <time
-                  aria-label="<%= locals.person?.is_member || locals.person?.is_admin ? message.creation_date :  "Unknown creation date" %>"
-                  datetime="<%= locals.person?.is_member || locals.person?.is_admin ? message.creation_date : ""  %>">
-                <%= locals.person?.is_member || locals.person?.is_admin ? message.creation_date :  "??/??/?? | ??:??" %></time>
-              <% if(locals.person?.is_admin) { %>
-              <form action="/messages/delete/<%= message.id %>"
-                  method="post">
-                <button>Delete</button>
-              </form>
-            </div>
+          <h2
+              aria-label="<%= locals.person?.is_member || locals.person?.is_admin ? `Author Fullname ${message.author_fullname}, Author username${message.author_username}` : "Unknown author" %>">
+            <%= locals.person?.is_member || locals.person?.is_admin ? `${message.author_fullname} | ${message.author_username}` : "???????" %>
+          </h2>
+          <h3><%= message.title %></h3>
+          <p class="message"><%= message.content %></p>
+          <div>
+            <time
+                aria-label="<%= locals.person?.is_member || locals.person?.is_admin ? message.creation_date :  "Unknown creation date" %>"
+                datetime="<%= locals.person?.is_member || locals.person?.is_admin ? message.creation_date : ""  %>">
+              <%= locals.person?.is_member || locals.person?.is_admin ? message.creation_date :  "??/??/?? | ??:??" %></time>
+            <% if(locals.person?.is_admin) { %>
+            <form action="/messages/delete/<%= message.id %>"
+                method="post">
+              <button>Delete</button>
+            </form>
+          </div>
         </article>
         <% } %>
       </li>
