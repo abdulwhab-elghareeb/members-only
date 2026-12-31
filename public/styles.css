@@ -68,6 +68,12 @@ h6 {
   font-weight: 500;
 }
 
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 strong {
   font-weight: 500;
 }
@@ -75,6 +81,7 @@ strong {
 :root {
   --border-radius: 0.2rem;
   --bg: hsl(0, 0%, 20%);
+  --bg-primary: hsl(34, 78%, 98%);
   --text-clr: hsl(0, 0%, 7%);
   --text-secondary: hsl(0, 0%, 90%);
   --border-clr: hsl(0, 0%, 75%);
@@ -107,12 +114,12 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background-color: hsl(34, 78%, 98%);
+  background-color: var(--bg-primary);
 }
 
 .wrapper {
   max-width: 980px;
-  padding: 1rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -164,9 +171,9 @@ header > nav > ul {
   border-bottom: 1px solid var(--border-clr);
 
   & > div {
-    align-items: center;
     display: flex;
-    gap: 3rem;
+    align-items: center;
+    gap: 2rem;
   }
 }
 
@@ -191,9 +198,11 @@ article {
   border-radius: var(--border-radius);
   box-shadow: var(--shadow);
   padding: 1.5rem 2rem;
+
   h2 {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     opacity: 0.9;
+    margin-block-end: 0.1rem;
   }
 
   h3 {
@@ -238,7 +247,7 @@ form:has(input) {
 input,
 textarea {
   --shadow-clr: hsl(from var(--border-clr) h s calc(l - 30));
-  width: 25rem;
+  width: clamp(20rem, 70vw + 2rem, 25rem);
   padding: 0.4rem 0.55rem;
   border-style: none;
   box-shadow: var(--shadow-clr) 0px 0px 3px;
@@ -278,4 +287,63 @@ p:has(> strong) {
   text-align: center;
   opacity: 0.8;
   margin-block-end: -0.5rem;
+}
+
+@media (max-width: 620px) {
+  :root {
+    font-size: 0.9rem;
+  }
+
+  main {
+    margin-block-start: 1rem;
+  }
+
+  nav {
+    &,
+    ul#dropdown {
+      position: absolute;
+      background-color: var(--bg-primary);
+      box-shadow: var(--shadow);
+    }
+
+    right: 0.5rem;
+    top: 0.5rem;
+    z-index: 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 1rem;
+    cursor: pointer;
+    background-image: url(./icons/menu.svg);
+
+    /* Attached an id here to increase specificity (I should've used classes instead of hacky CSS selectors from the beginning '_')  */
+    > ul#dropdown {
+      &,
+      > div {
+        display: block;
+      }
+      min-width: 14rem;
+      gap: 2rem;
+      padding: 1rem;
+      opacity: 0;
+      display: none;
+      top: 2rem;
+      right: 0;
+      z-index: inherit;
+
+      li,
+      a,
+      form > button {
+        display: block;
+        width: 100%;
+        margin-block-end: 1rem;
+        text-align: start;
+      }
+    }
+
+    &:hover ul#dropdown,
+    &:focus-within ul#dropdown {
+      opacity: 1;
+      display: block;
+    }
+  }
 }
