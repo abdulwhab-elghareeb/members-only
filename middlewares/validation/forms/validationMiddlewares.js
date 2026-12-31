@@ -67,8 +67,6 @@ const validateBecomeAdminFields = body("secretCode")
 const validateMessageFields = [
   body("title")
     .trim()
-    .isAlpha()
-    .withMessage("Must only contain letters")
     .isLength({ min: 1, max: 50 })
     .withMessage(lengthErrorMessage(1, 50)),
   body("content")
