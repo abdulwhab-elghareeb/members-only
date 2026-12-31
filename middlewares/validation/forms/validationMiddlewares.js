@@ -71,8 +71,8 @@ const validateMessageFields = [
     .withMessage(lengthErrorMessage(1, 50)),
   body("content")
     .trim()
-    .isLength({ min: 1, max: 300 })
-    .withMessage(lengthErrorMessage(1, 300)),
+    .isLength({ min: 1, max: 500 })
+    .withMessage(lengthErrorMessage(1, 500)),
 ];
 
 module.exports = {
