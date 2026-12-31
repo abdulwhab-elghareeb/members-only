@@ -27,7 +27,7 @@ app.use(
     secret: process.env.SESSION_SECRET,
     cookie: {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "prod",
+      secure: process.env.NODE_ENV === "production",
       maxAge: 2 * 24 * 60 * 60 * 1000,
     },
   }),
