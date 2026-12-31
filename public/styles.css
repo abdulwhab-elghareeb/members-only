@@ -353,32 +353,40 @@ form .note {
     /* Attached an id here to increase specificity (I should've used classes instead of hacky CSS selectors from the beginning '_')  */
     > ul#dropdown {
       &,
-      > div {
+      div {
         display: block;
       }
       min-width: 14rem;
       gap: 2rem;
       padding: 1rem;
-      opacity: 0;
-      display: none;
       top: 2rem;
       right: 0;
       z-index: inherit;
 
-      li,
-      a,
-      form > button {
-        display: block;
-        width: 100%;
-        margin-block-end: 1rem;
-        text-align: start;
-      }
+      content-visibility: hidden;
+      opacity: 0;
+      transform: scale(0);
+      transform-origin: top right;
+      transition:
+        content-visibility 200ms allow-discrete,
+        opacity 200ms,
+        transform 200ms;
     }
 
-    &:hover ul#dropdown,
-    &:focus-within ul#dropdown {
-      opacity: 1;
+    li,
+    a,
+    form > button {
       display: block;
+      width: 100%;
+      margin-block-end: 1rem;
+      text-align: start;
+    }
+
+    &:hover > ul#dropdown,
+    &:focus-within > ul#dropdown {
+      opacity: 1;
+      content-visibility: visible;
+      transform: scale(1);
     }
   }
 }
