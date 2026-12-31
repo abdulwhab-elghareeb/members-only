@@ -9,6 +9,9 @@ const checkAuthenticated = require("./middlewares/validation/auth/checkAuthentic
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// For express to know that the app is setting behind a proxy (Deploying on Render ¯\_(ツ)_/¯)
+app.set("trust proxy", 1);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
