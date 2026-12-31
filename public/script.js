@@ -11,6 +11,7 @@
       hour: "numeric",
       hour12: true,
       minute: "2-digit",
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     })
     .replace(",", " | ");
 });
