@@ -5,7 +5,7 @@
     <div>
       <label for="firstName">First Name</label>
       <input type="text" id="firstName" name="firstName"
-          minlength="2" maxlength="40" placeholder="First Name"
+          minlength="2" maxlength="39" placeholder="First Name"
           autocapitalize="words"
           value="<%= locals.formData?.firstName %>" required>
       <%- include("../partials/formError.ejs", { field: "firstName" }) %>
@@ -14,7 +14,7 @@
     <div>
       <label for="lastName">Last Name</label>
       <input type="text" id="lastName" name="lastName"
-          minlength="2" maxlength="40" placeholder="Last Name"
+          minlength="2" maxlength="39" placeholder="Last Name"
           autocapitalize="words"
           value="<%= locals.formData?.lastName %>" required>
       <%- include("../partials/formError.ejs", { field: "lastName" }) %>
@@ -23,7 +23,7 @@
     <div>
       <label for="username">Email Address</label>
       <input type="email" autocomplete="email" id="username"
-          name="username" minlength="1" maxlength="60"
+          name="username" minlength="1" maxlength="59"
           placeholder="Email Address"
           value="<%= locals.formData?.username %>" required>
       <%- include("../partials/formError.ejs", { field: "username" }) %>
